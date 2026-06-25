@@ -1,0 +1,47 @@
+{
+  "name": "parhams--copilot",
+  "displayName": "Parhams'-Copilot",
+  "version": "0.0.1",
+  "publisher": "parham",
+  "description": "Test Parham Copilot chat view",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+
+  "activationEvents": [
+    "onView:parhamsCopilot.chatView"
+  ],
+
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "parhamsCopilot",
+          "title": "Parham Copilot",
+          "icon": "./src/resources/parham.svg"
+        }
+      ]
+    },
+    "views": {
+      "parhamsCopilot": [
+        {
+          "type": "webview",
+          "id": "parhamsCopilot.chatView",
+          "name": "Chat"
+        }
+      ]
+    }
+  },
+
+  "scripts": {
+    "compile": "tsc -p ./"
+  },
+
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {}
+}
